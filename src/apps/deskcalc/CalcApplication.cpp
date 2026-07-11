@@ -119,7 +119,7 @@ CalcApplication::_SaveSettings()
 		return;
 	}
 
-	// flatten entire acrhive and write to settings file
+	// flatten entire archive and write to settings file
 	BFile prefsFile;
 	ret = _InitSettingsFile(&prefsFile, true);
 	if (ret < B_OK) {
