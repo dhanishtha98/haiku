@@ -95,8 +95,10 @@ CalcApplication::_LoadSettings(BMessage& archive)
 	}
 
 	// unflatten settings data
-	if (archive.Unflatten(&prefsFile) < B_OK) {
-		printf("error unflattening settings.\n");
+	status_t ret = archive.Unflatten(&prefsFile);
+	if (ret < B_OK) {
+		fprintf(stderr, "CalcApplication::_LoadSettings() - "
+			"error unflattening settings: %s\n", strerror(ret));
 	}
 }
 
@@ -119,7 +121,7 @@ CalcApplication::_SaveSettings()
 		return;
 	}
 
-	// flatten entire acrhive and write to settings file
+	// flatten entire archive and write to settings file
 	BFile prefsFile;
 	ret = _InitSettingsFile(&prefsFile, true);
 	if (ret < B_OK) {
